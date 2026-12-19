@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* Primitives, copied from Stats Playground (app/globals.css there): the only place hex values appear. */
+:root {
+  --paper: #F2F4F3;
+  --surface: #FFFFFF;
+  --ink: #15191C;
+  --graphite: #5B6670;
+  --hairline: #DCE1E0;
+  --control: #2F5BEA;
+}
+
+/* Switch off Tailwind's default palette: only these tokens exist. */
+@theme {
+  --color-*: initial;
+}
+
+/* Utilities: bg-paper, text-ink, border-hairline, etc. */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-hairline: var(--hairline);
+  --color-control: var(--control);
+
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --text-small: 0.875rem;   --text-small--line-height: 1.45;
+  --text-ui: 1rem;          --text-ui--line-height: 1.5;
+  --text-body: 1.125rem;    --text-body--line-height: 1.65;
+  --text-h3: 1.5rem;        --text-h3--line-height: 1.3;
+  --text-h2: 2.25rem;       --text-h2--line-height: 1.15;
+
+  --radius-control: 6px;
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--control);
+    outline-offset: 2px;
+  }
+}
+
+/* Reading mode: serif, 18px, 1.65, 62ch. */
+@utility prose-read {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
