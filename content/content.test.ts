@@ -31,14 +31,22 @@ describe('placeholder marker', () => {
     expect(containsPlaceholder({ a: ['done'] })).toBe(false)
   })
 
-  it('is left only in about.spotify (the card is hidden while it is)', () => {
-    expect(containsPlaceholder({ ...about, spotify: '' })).toBe(false)
+  it('is left only in about.spotify and the course slots (each hidden while it is)', () => {
+    const filledCourses = about.courses.map((c) => ({ ...c, code: 'X', name: 'Y' }))
+    expect(containsPlaceholder({ ...about, spotify: '', courses: filledCourses })).toBe(false)
     expect(containsPlaceholder(projects)).toBe(false)
     expect(containsPlaceholder(papers)).toBe(false)
   })
 })
 
 describe('about', () => {
+  it('has a degree, at least one course area, and course slots with unique kebab-case keys', () => {
+    expect(about.education.title.trim().length).toBeGreaterThan(0)
+    expect(about.coursework.length).toBeGreaterThan(0)
+    for (const c of about.courses) expect(c.key).toMatch(KEBAB)
+    expect(new Set(about.courses.map((c) => c.key)).size).toBe(about.courses.length)
+  })
+
   it('has no empty text', () => {
     for (const s of strings(about)) expect(s.trim().length).toBeGreaterThan(0)
   })
@@ -49,7 +57,7 @@ describe('about', () => {
   })
 
   it('row keys are unique within each list', () => {
-    for (const list of [about.reading, about.courses]) {
+    for (const list of [about.reading, about.coursework]) {
       const keys = list.map((r) => r.key)
       expect(new Set(keys).size).toBe(keys.length)
     }
@@ -67,7 +75,7 @@ describe('about', () => {
   })
 
   it('row links, when present, are usable', () => {
-    for (const r of [...about.reading, ...about.courses]) if (r.href !== undefined) expect(hrefProblem(r.href)).toBeNull()
+    for (const r of [...about.reading, ...about.coursework, about.education]) if (r.href !== undefined) expect(hrefProblem(r.href)).toBeNull()
   })
 
   it('spotify is the placeholder or a Spotify profile URL', () => {
@@ -116,8 +124,8 @@ describe('papers and sections', () => {
     expect(new Set(papers.map((p) => p.key)).size).toBe(papers.length)
   })
 
-  it('the header lists Papers exactly when there are papers', () => {
+  it('the section nav lists Papers exactly when there are papers', () => {
     expect(sections.some((s) => s.id === 'papers')).toBe(papers.length > 0)
-    expect(sections.map((s) => s.id).filter((id) => id !== 'papers')).toEqual(['projects', 'reading', 'courses', 'links'])
+    expect(sections.map((s) => s.id).filter((id) => id !== 'papers')).toEqual(['about', 'projects', 'courses', 'reading', 'links'])
   })
 })

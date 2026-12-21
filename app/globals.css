@@ -1,13 +1,20 @@
 @import "tailwindcss";
 
-/* Primitives, copied from Stats Playground (app/globals.css there): the only place hex values appear. */
+/*
+ * Primitives: the only place hex values appear (lib/palette.ts holds the same values, and lib/palette.test.ts checks
+ * that the two agree and that every text pair passes WCAG AA). A dark page whose darkest colour is the navy (Stats Playground
+ * step M2b). #64748B is a border colour only: as text it is under 4.5:1 on the navy.
+ */
 :root {
-  --paper: #F2F4F3;
-  --surface: #FFFFFF;
-  --ink: #15191C;
-  --graphite: #5B6670;
-  --hairline: #DCE1E0;
-  --control: #2F5BEA;
+  --page: #0F172A;
+  --raised: #1E293B;
+  --fg: #F4F4F4;
+  --muted: #94A3B8;
+  --line: #334155;
+  --edge: #64748B;
+  --accent: #22D3EE;
+  --accent-hover: #67E8F9;
+  color-scheme: dark;
 }
 
 /* Switch off Tailwind's default palette: only these tokens exist. */
@@ -15,31 +22,35 @@
   --color-*: initial;
 }
 
-/* Utilities: bg-paper, text-ink, border-hairline, etc. */
+/* Utilities: bg-page, text-fg, border-line, bg-accent, etc. */
 @theme inline {
-  --color-paper: var(--paper);
-  --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-graphite: var(--graphite);
-  --color-hairline: var(--hairline);
-  --color-control: var(--control);
+  --color-page: var(--page);
+  --color-raised: var(--raised);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
 
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
 
   --text-small: 0.875rem;   --text-small--line-height: 1.45;
   --text-ui: 1rem;          --text-ui--line-height: 1.5;
   --text-body: 1.125rem;    --text-body--line-height: 1.65;
   --text-h3: 1.5rem;        --text-h3--line-height: 1.3;
   --text-h2: 2.25rem;       --text-h2--line-height: 1.15;
+  --text-h1: 3rem;          --text-h1--line-height: 1.05;
 
   --radius-control: 6px;
 }
 
 @layer base {
   html {
-    background-color: var(--paper);
-    color: var(--ink);
+    background-color: var(--page);
+    color: var(--fg);
   }
   body {
     font-family: var(--font-sans);
@@ -51,8 +62,12 @@
     letter-spacing: -0.01em;
   }
   :focus-visible {
-    outline: 2px solid var(--control);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
+  }
+  ::selection {
+    background-color: var(--accent);
+    color: var(--page);
   }
 }
 
@@ -62,6 +77,13 @@
   font-size: 1.125rem;
   line-height: 1.65;
   max-width: 62ch;
+}
+
+/* Section links glide to their section, unless the reader asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

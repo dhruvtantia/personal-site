@@ -1,3 +1,5 @@
+import { PLACEHOLDER } from '@/content/placeholder'
+
 export type Row = {
   /** Unique within its list */
   key: string
@@ -6,6 +8,18 @@ export type Row = {
   detail?: string
   /** Full https:// URL. Leave it out when there is none: the row then has no link. */
   href?: string
+}
+
+/** One specific course. Shown only when both `code` and `name` are filled in (a slot holds PLACEHOLDER until then). */
+export type Course = {
+  /** Unique within the list */
+  key: string
+  /** The course code as the university writes it, e.g. 'STAT 331'. */
+  code: string
+  /** The course's name, e.g. 'Applied Linear Models'. */
+  name: string
+  /** One line under the name, optional. */
+  detail?: string
 }
 
 export type ContactLink = {
@@ -25,8 +39,12 @@ export type About = {
   intro: readonly string[]
   /** Books, people and papers worth reading. */
   reading: readonly Row[]
-  /** Degree and courses. */
-  courses: readonly Row[]
+  /** The degree. */
+  education: Row
+  /** Specific courses, by code; empty slots are not shown. */
+  courses: readonly Course[]
+  /** Broader course areas and other study. */
+  coursework: readonly Row[]
   links: readonly ContactLink[]
   /** Spotify profile, https://open.spotify.com/user/<id>. '[PLACEHOLDER]' until the maker gives it: the card is then not shown. */
   spotify: string
@@ -60,12 +78,21 @@ export const about: About = {
       detail: 'How people who did it at scale think about edge, business and risk.',
     },
   ],
+  education: {
+    key: 'degree',
+    title: 'Honours Mathematics: Statistics, and Financial Analysis and Risk Management',
+    detail: 'University of Waterloo, finished December 2025.',
+  },
+  // [PLACEHOLDER] slots for specific courses: fill in each code and name from the University of Waterloo calendar.
+  // A course is shown only once both are filled. The maker asked for STAT 442, STAT 443, and the advanced regression
+  // and logistic regression courses they took; add a slot (a new unique key) for each further course.
   courses: [
-    {
-      key: 'degree',
-      title: 'Honours Mathematics: Statistics, and Financial Analysis and Risk Management',
-      detail: 'University of Waterloo, finished December 2025.',
-    },
+    { key: 'stat-442', code: PLACEHOLDER, name: PLACEHOLDER },
+    { key: 'stat-443', code: PLACEHOLDER, name: PLACEHOLDER },
+    { key: 'advanced-regression', code: PLACEHOLDER, name: PLACEHOLDER },
+    { key: 'logistic-regression', code: PLACEHOLDER, name: PLACEHOLDER },
+  ],
+  coursework: [
     {
       key: 'regression',
       title: 'Regression, GLMs and time series',
@@ -93,5 +120,5 @@ export const about: About = {
     { key: 'github', label: 'GitHub', href: 'https://github.com/dhruvtantia' },
     { key: 'email', label: 'Email', href: 'mailto:dhruvtantia6@gmail.com' },
   ],
-  spotify: '[PLACEHOLDER]',
+  spotify: PLACEHOLDER,
 }
