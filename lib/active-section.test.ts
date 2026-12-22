@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { activeIndex } from '@/lib/active-section'
+import { activeIndex, readingLine } from '@/lib/active-section'
 
 describe('activeIndex', () => {
   it('is -1 with no sections, or above the first one', () => {
@@ -16,5 +16,18 @@ describe('activeIndex', () => {
 
   it('is the last section at the bottom of the page, even if its top is below the line', () => {
     expect(activeIndex([-2000, -600, 500], 200, true)).toBe(2)
+  })
+})
+
+describe('readingLine', () => {
+  it('sits at 30% of the window until the last window of scrolling', () => {
+    expect(readingLine(1000, 5000)).toBeCloseTo(300, 9)
+    expect(readingLine(1000, 1000)).toBeCloseTo(300, 9)
+  })
+
+  it('slides to the bottom edge as the page runs out', () => {
+    expect(readingLine(1000, 500)).toBeCloseTo(650, 9)
+    expect(readingLine(1000, 0)).toBe(1000)
+    expect(readingLine(1000, -3)).toBe(1000)
   })
 })

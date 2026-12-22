@@ -37,7 +37,7 @@ export type About = {
   portrait: { src: string; alt: string }
   /** First person, the maker's own words; one string per paragraph. */
   intro: readonly string[]
-  /** Books, people and papers worth reading. */
+  /** Books, letters, people and papers worth reading; a row holding the placeholder is not shown. */
   reading: readonly Row[]
   /** The degree. */
   education: Row
@@ -77,6 +77,22 @@ export const about: About = {
       title: 'Jim Simons and Jamie Dimon',
       detail: 'How people who did it at scale think about edge, business and risk.',
     },
+    {
+      key: 'berkshire-letters',
+      title: 'Berkshire Hathaway shareholder letters',
+      detail: "Warren Buffett's annual letters.",
+      href: 'https://www.berkshirehathaway.com/letters/letters.html',
+    },
+    {
+      key: 'amazon-letters',
+      title: 'Amazon shareholder letters',
+      detail: 'The annual letters, from 1997 on.',
+    },
+    // [PLACEHOLDER] slots for more reading: fill in a title (and a detail or link if you like). A row is shown only
+    // when nothing in it is a placeholder.
+    { key: 'reading-1', title: PLACEHOLDER },
+    { key: 'reading-2', title: PLACEHOLDER },
+    { key: 'reading-3', title: PLACEHOLDER },
   ],
   education: {
     key: 'degree',

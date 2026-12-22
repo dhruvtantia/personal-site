@@ -8,9 +8,9 @@ const kebab = (name: string) => name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase(
 
 describe('palette', () => {
   it('keeps the four colours the maker chose', () => {
-    expect(palette.page).toBe('#0F172A')
-    expect(palette.edge).toBe('#64748B')
-    expect(palette.fg).toBe('#F4F4F4')
+    expect(palette.page).toBe('#F4F4F4')
+    expect(palette.ink).toBe('#0F172A')
+    expect(palette.muted).toBe('#64748B')
     expect(palette.accent).toBe('#22D3EE')
   })
 
@@ -24,19 +24,14 @@ describe('palette', () => {
     expect(contrast('#777777', '#FFFFFF')).toBeCloseTo(4.48, 2)
   })
 
-  // [foreground, background, minimum]: 4.5 for text (WCAG AA), 3 for borders of controls (WCAG 1.4.11).
+  // [text, background]: at least 4.5:1 (WCAG AA). Muted on the page is left out on purpose: it is never used.
   const pairs: [PaletteName, PaletteName, number][] = [
-    ['fg', 'page', 4.5],
-    ['fg', 'raised', 4.5],
-    ['muted', 'page', 4.5],
-    ['muted', 'raised', 4.5],
-    ['accent', 'page', 4.5],
-    ['accent', 'raised', 4.5],
-    ['accentHover', 'page', 4.5],
-    ['accentHover', 'raised', 4.5],
-    ['page', 'accent', 4.5],
-    ['page', 'accentHover', 4.5],
-    ['edge', 'page', 3],
+    ['ink', 'page', 4.5],
+    ['ink', 'card', 4.5],
+    ['muted', 'card', 4.5],
+    ['card', 'ink', 4.5],
+    ['card', 'inkHover', 4.5],
+    ['ink', 'accent', 4.5],
   ]
   it.each(pairs)('%s on %s is at least %d:1', (fg, bg, min) => {
     expect(contrast(palette[fg], palette[bg])).toBeGreaterThanOrEqual(min)

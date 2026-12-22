@@ -1,41 +1,46 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { activeIndex } from '@/lib/active-section'
+import { activeIndex, readingLine } from '@/lib/active-section'
 import { sections } from '@/lib/sections'
 
-/** The reading line: a section counts as the one being read once its top is in the upper 30% of the window. */
-const READING_LINE = 0.3
+/** What the reader does to scroll by hand: any of these lets the mark follow the page again after a click. */
+const RELEASE = ['wheel', 'touchmove', 'keydown', 'pointerdown'] as const
 
 /**
- * Links to each section that follow the reader: the section in view is marked (aria-current="location", cyan).
- * `column`: the vertical list in the sticky left column (wide screens). `bar`: a row of links stuck to the top of
- * the window (phones and tablets), which scrolls itself sideways to keep the marked link in view. Without
- * JavaScript both are plain section links. No animation beyond short colour and width changes, which the
- * reduced-motion rule in app/globals.css switches off.
+ * Links to each section that follow the reader: the section being read is marked (aria-current="location", navy and
+ * medium weight, with a cyan bar). `rail`: a slim card fixed beside the column (from 1024 px). `bar`: a row stuck to
+ * the top of the window (narrower screens), which scrolls sideways if the links ever outgrow it. A section link that
+ * is clicked stays marked until the reader scrolls again, so a short section near the end of the page is marked too.
  */
-export function SectionNav({ variant, className }: { variant: 'column' | 'bar'; className?: string }) {
+export function SectionNav({ variant, className }: { variant: 'rail' | 'bar'; className?: string }) {
   const [active, setActive] = useState(-1)
   const listRef = useRef<HTMLUListElement>(null)
+  const clicked = useRef(false)
 
   useEffect(() => {
     let frame = 0
     const update = () => {
       frame = 0
+      if (clicked.current) return
       const tops = sections.map((s) => document.getElementById(s.id)?.getBoundingClientRect().top ?? Infinity)
-      const root = document.documentElement
-      const atBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 2
-      setActive(activeIndex(tops, window.innerHeight * READING_LINE, atBottom))
+      const remaining = document.documentElement.scrollHeight - window.innerHeight - window.scrollY
+      setActive(activeIndex(tops, readingLine(window.innerHeight, remaining), remaining <= 2))
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update)
     }
+    const release = () => {
+      clicked.current = false
+    }
     schedule()
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
+    for (const type of RELEASE) window.addEventListener(type, release, { passive: true })
     return () => {
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
+      for (const type of RELEASE) window.removeEventListener(type, release)
       if (frame) cancelAnimationFrame(frame)
     }
   }, [])
@@ -56,39 +61,29 @@ export function SectionNav({ variant, className }: { variant: 'column' | 'bar'; 
     list.scrollTo({ left: Math.max(0, left - 16), behavior })
   }, [active, variant])
 
-  if (variant === 'column') {
-    return (
-      <nav aria-label="Sections" className={className}>
-        <ul ref={listRef}>
-          {sections.map((s, i) => (
-            <li key={s.id}>
-              <a
-                href={`#${s.id}`}
-                aria-current={i === active ? 'location' : undefined}
-                className="group flex min-h-11 items-center gap-4 font-mono text-small text-muted hover:text-fg aria-[current=location]:text-accent"
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-px w-6 bg-edge transition-[width,background-color] duration-200 group-hover:w-10 group-hover:bg-fg group-aria-[current=location]:w-12 group-aria-[current=location]:bg-accent"
-                />
-                {s.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    )
+  const mark = (index: number) => {
+    clicked.current = true
+    setActive(index)
   }
 
+  const rail = variant === 'rail'
   return (
     <nav aria-label="Sections" className={className}>
-      <ul ref={listRef} className="flex gap-2 overflow-x-auto px-5 py-2 [scrollbar-width:none] sm:px-8">
+      <ul
+        ref={listRef}
+        className={rail ? 'w-28 rounded-card border border-line bg-card py-2 shadow-card' : 'mx-auto flex max-w-[45rem] overflow-x-auto px-2 [scrollbar-width:none] sm:px-6'}
+      >
         {sections.map((s, i) => (
-          <li key={s.id} className="shrink-0">
+          <li key={s.id} className={rail ? '' : 'flex-1 shrink-0'}>
             <a
               href={`#${s.id}`}
+              onClick={() => mark(i)}
               aria-current={i === active ? 'location' : undefined}
-              className="inline-flex min-h-11 items-center rounded-full border border-line px-4 font-mono text-small text-muted hover:border-edge hover:text-fg aria-[current=location]:border-accent aria-[current=location]:text-accent"
+              className={`flex min-h-11 items-center text-small text-muted transition-colors hover:text-ink aria-[current=location]:font-medium aria-[current=location]:text-ink ${
+                rail
+                  ? 'border-l-3 border-transparent pr-5 pl-4 aria-[current=location]:border-accent'
+                  : 'justify-center border-b-3 border-transparent px-2 pt-[3px] aria-[current=location]:border-accent'
+              }`}
             >
               {s.label}
             </a>

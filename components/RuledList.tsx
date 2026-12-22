@@ -9,25 +9,27 @@ export type RuledListRow = {
   detail?: string
 }
 
-/** One line per item between dividers. A row with a link lifts to the raised navy on hover. */
-export function RuledList({ rows, className }: { rows: readonly RuledListRow[]; className?: string }) {
+/** Rows between thin dividers, inside a card. */
+export function RuledList({ rows }: { rows: readonly RuledListRow[] }) {
   return (
-    <ul className={`border-b border-line font-sans ${className ?? ''}`}>
+    <ul className="divide-y divide-line">
       {rows.map((row) => {
         const body = (
-          <div className="py-4">
-            <span className={`text-ui font-medium text-fg ${row.href ? 'underline-offset-4 group-hover:text-accent group-hover:underline' : ''}`}>{row.title}</span>
+          <>
+            <span className={`block text-ui font-medium text-ink ${row.href ? 'underline decoration-line decoration-2 underline-offset-4 group-hover:decoration-ink' : ''}`}>
+              {row.title}
+            </span>
             {row.detail && <span className="mt-1 block text-small text-muted">{row.detail}</span>}
-          </div>
+          </>
         )
         return (
-          <li key={row.key} className="border-t border-line">
+          <li key={row.key}>
             {row.href ? (
-              <Anchor href={row.href} className="group -mx-3 block rounded-control px-3 hover:bg-raised">
+              <Anchor href={row.href} className="group block py-4">
                 {body}
               </Anchor>
             ) : (
-              body
+              <div className="py-4">{body}</div>
             )}
           </li>
         )

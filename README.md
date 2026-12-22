@@ -1,8 +1,8 @@
 # personal-site
 
 Dhruv Tantia's personal site: About, Projects, Reading, Courses, resume and links. One static page.
-Made in phase M of Stats Playground (its `PROJECT.md`, D109 to D112, and `docs/steps/M1.md` and `M2b.md` there).
-A dark navy page with cyan accents; the colours are in `app/globals.css` and `lib/palette.ts`, and `lib/palette.test.ts`
+Made in phase M of Stats Playground (its `PROJECT.md`, D109 to D113, and `docs/steps/M1.md`, `M2b.md` and `M2d.md` there).
+White cards on a light gray page, navy text; the colours are in `app/globals.css` and `lib/palette.ts`, and `lib/palette.test.ts`
 checks that they agree and that every text colour passes WCAG AA contrast.
 
 ## Setup
@@ -20,6 +20,7 @@ Everything shown is in `content/`. `[PLACEHOLDER]` marks what is not supplied ye
 - `content/about.ts` `spotify`: the Spotify profile URL. The "Listening" card appears once it is set.
 - `content/about.ts` `courses`: specific courses (STAT 442, STAT 443, advanced regression, logistic regression).
   Each slot appears under Courses once both its `code` and its `name` are filled in.
+- `content/about.ts` `reading`: three empty slots after the shareholder letters. A row appears once its `title` is filled in.
 - `content/papers.ts`: papers. The Papers section and its link in the section nav appear once the list has an entry.
 
 ## Links

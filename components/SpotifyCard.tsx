@@ -12,9 +12,9 @@ export function SpotifyCard({ href }: { href: string }) {
     <Anchor
       href={href}
       data-testid="spotify-card"
-      className="group mt-6 flex max-w-sm items-center gap-4 rounded-control border border-line bg-raised p-4 hover:border-edge"
+      className="group mt-6 flex max-w-sm items-center gap-4 rounded-control border border-line bg-card p-4 hover:border-muted"
     >
-      <svg aria-hidden="true" viewBox="0 0 28 28" className="size-7 shrink-0 text-accent">
+      <svg aria-hidden="true" viewBox="0 0 28 28" className="size-7 shrink-0 text-ink">
         <rect x="2" y="12" width="4" height="14" fill="currentColor" />
         <rect x="9" y="4" width="4" height="22" fill="currentColor" />
         <rect x="16" y="15" width="4" height="11" fill="currentColor" />
@@ -22,7 +22,7 @@ export function SpotifyCard({ href }: { href: string }) {
       </svg>
       <span className="block">
         <span className="block text-small text-muted">Listening</span>
-        <span className="block text-ui font-medium text-fg underline-offset-4 group-hover:underline">Spotify profile</span>
+        <span className="block text-ui font-medium text-ink underline-offset-4 group-hover:underline">Spotify profile</span>
       </span>
     </Anchor>
   )

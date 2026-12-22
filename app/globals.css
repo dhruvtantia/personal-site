@@ -2,19 +2,18 @@
 
 /*
  * Primitives: the only place hex values appear (lib/palette.ts holds the same values, and lib/palette.test.ts checks
- * that the two agree and that every text pair passes WCAG AA). A dark page whose darkest colour is the navy (Stats Playground
- * step M2b). #64748B is a border colour only: as text it is under 4.5:1 on the navy.
+ * that the two agree and that every text pair passes WCAG AA). White cards on a light gray page, navy text (Stats
+ * Playground step M2d). Muted text goes on cards only: on the page it is under 4.5:1. Cyan is never a text colour.
  */
 :root {
-  --page: #0F172A;
-  --raised: #1E293B;
-  --fg: #F4F4F4;
-  --muted: #94A3B8;
-  --line: #334155;
-  --edge: #64748B;
+  --page: #F4F4F4;
+  --card: #FFFFFF;
+  --ink: #0F172A;
+  --ink-hover: #1E293B;
+  --muted: #64748B;
+  --line: #E2E8F0;
   --accent: #22D3EE;
-  --accent-hover: #67E8F9;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 /* Switch off Tailwind's default palette: only these tokens exist. */
@@ -22,35 +21,34 @@
   --color-*: initial;
 }
 
-/* Utilities: bg-page, text-fg, border-line, bg-accent, etc. */
+/* Utilities: bg-page, bg-card, text-ink, border-line, etc. */
 @theme inline {
   --color-page: var(--page);
-  --color-raised: var(--raised);
-  --color-fg: var(--fg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-hover: var(--ink-hover);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-edge: var(--edge);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
 
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
 
   --text-small: 0.875rem;   --text-small--line-height: 1.45;
   --text-ui: 1rem;          --text-ui--line-height: 1.5;
   --text-body: 1.125rem;    --text-body--line-height: 1.65;
   --text-h3: 1.5rem;        --text-h3--line-height: 1.3;
   --text-h2: 2.25rem;       --text-h2--line-height: 1.15;
-  --text-h1: 3rem;          --text-h1--line-height: 1.05;
 
-  --radius-control: 6px;
+  --radius-control: 8px;
+  --radius-card: 14px;
+  --shadow-card: 0 1px 3px rgb(15 23 42 / 0.08);
 }
 
 @layer base {
   html {
     background-color: var(--page);
-    color: var(--fg);
+    color: var(--ink);
   }
   body {
     font-family: var(--font-sans);
@@ -62,25 +60,17 @@
     letter-spacing: -0.01em;
   }
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
   ::selection {
     background-color: var(--accent);
-    color: var(--page);
+    color: var(--ink);
   }
   /* No double-tap-to-zoom delay on links and project panels (the tap highlight is already off in Tailwind's reset). */
   a, summary {
     touch-action: manipulation;
   }
-}
-
-/* Reading mode: serif, 18px, 1.65, 62ch. */
-@utility prose-read {
-  font-family: var(--font-serif);
-  font-size: 1.125rem;
-  line-height: 1.65;
-  max-width: 62ch;
 }
 
 /* Section links glide to their section, unless the reader asked for less motion. */

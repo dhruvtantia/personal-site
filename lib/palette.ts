@@ -1,21 +1,19 @@
 /** The site's colours, as in app/globals.css `:root` (lib/palette.test.ts keeps the two in step). */
 export const palette = {
-  /** Page background: navy, the darkest colour on the site (no black anywhere). */
-  page: '#0F172A',
-  /** Cards and panels: a lifted navy. */
-  raised: '#1E293B',
-  /** Main text: the light gray. */
-  fg: '#F4F4F4',
-  /** Secondary text: a lighter slate, because #64748B is under 4.5:1 on the navy. */
-  muted: '#94A3B8',
-  /** Dividers between rows and around cards (decorative). */
-  line: '#334155',
-  /** Borders of buttons and controls: the cool gray, at least 3:1 on the navy. */
-  edge: '#64748B',
-  /** Links, the primary button, the current section: cyan. */
+  /** Page background: the light gray. */
+  page: '#F4F4F4',
+  /** Cards. */
+  card: '#FFFFFF',
+  /** Text, headings and the filled button: navy, never black. */
+  ink: '#0F172A',
+  /** The filled button on hover. */
+  inkHover: '#1E293B',
+  /** Secondary text, on cards only (4.76:1 there, 4.33:1 on the page). */
+  muted: '#64748B',
+  /** Card borders and dividers (decorative). */
+  line: '#E2E8F0',
+  /** The marker beside the current section and text selection: cyan. Never text (1.81:1 on a card). */
   accent: '#22D3EE',
-  /** Hover on accent fills and links. */
-  accentHover: '#67E8F9',
 } as const
 
 export type PaletteName = keyof typeof palette

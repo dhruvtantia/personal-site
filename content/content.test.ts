@@ -31,9 +31,9 @@ describe('placeholder marker', () => {
     expect(containsPlaceholder({ a: ['done'] })).toBe(false)
   })
 
-  it('is left only in about.spotify and the course slots (each hidden while it is)', () => {
+  it('is left only in about.spotify, the course slots and the reading slots (each hidden while it is)', () => {
     const filledCourses = about.courses.map((c) => ({ ...c, code: 'X', name: 'Y' }))
-    expect(containsPlaceholder({ ...about, spotify: '', courses: filledCourses })).toBe(false)
+    expect(containsPlaceholder({ ...about, spotify: '', courses: filledCourses, reading: about.reading.filter((r) => r.title !== PLACEHOLDER) })).toBe(false)
     expect(containsPlaceholder(projects)).toBe(false)
     expect(containsPlaceholder(papers)).toBe(false)
   })
