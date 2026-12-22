@@ -69,6 +69,10 @@
     background-color: var(--accent);
     color: var(--page);
   }
+  /* No double-tap-to-zoom delay on links and project panels (the tap highlight is already off in Tailwind's reset). */
+  a, summary {
+    touch-action: manipulation;
+  }
 }
 
 /* Reading mode: serif, 18px, 1.65, 62ch. */
