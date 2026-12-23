@@ -59,7 +59,7 @@ export default function Home() {
 
         <Section id="courses" title="Courses">
           <Card className="py-2">
-            <CourseList education={about.education} courses={about.courses} coursework={about.coursework} />
+            <CourseList education={about.education} groups={about.courseGroups} coursework={about.coursework} />
           </Card>
         </Section>
 

@@ -10,16 +10,15 @@ export type Row = {
   href?: string
 }
 
-/** One specific course. Shown only when both `code` and `name` are filled in (a slot holds PLACEHOLDER until then). */
-export type Course = {
+/** One course: the code and the name as the university writes them, e.g. 'STAT 331' and 'Applied Linear Models'. */
+export type Course = { code: string; name: string }
+
+/** Courses in one area, in the order shown (by code). */
+export type CourseGroup = {
   /** Unique within the list */
   key: string
-  /** The course code as the university writes it, e.g. 'STAT 331'. */
-  code: string
-  /** The course's name, e.g. 'Applied Linear Models'. */
-  name: string
-  /** One line under the name, optional. */
-  detail?: string
+  title: string
+  courses: readonly Course[]
 }
 
 export type ContactLink = {
@@ -41,9 +40,9 @@ export type About = {
   reading: readonly Row[]
   /** The degree. */
   education: Row
-  /** Specific courses, by code; empty slots are not shown. */
-  courses: readonly Course[]
-  /** Broader course areas and other study. */
+  /** Courses taken, by area. */
+  courseGroups: readonly CourseGroup[]
+  /** Study outside the degree. */
   coursework: readonly Row[]
   links: readonly ContactLink[]
   /** Spotify profile, https://open.spotify.com/user/<id>. '[PLACEHOLDER]' until the maker gives it: the card is then not shown. */
@@ -99,31 +98,50 @@ export const about: About = {
     title: 'Honours Mathematics: Statistics, and Financial Analysis and Risk Management',
     detail: 'University of Waterloo, finished December 2025.',
   },
-  // [PLACEHOLDER] slots for specific courses: fill in each code and name from the University of Waterloo calendar.
-  // A course is shown only once both are filled. The maker asked for STAT 442, STAT 443, and the advanced regression
-  // and logistic regression courses they took; add a slot (a new unique key) for each further course.
-  courses: [
-    { key: 'stat-442', code: PLACEHOLDER, name: PLACEHOLDER },
-    { key: 'stat-443', code: PLACEHOLDER, name: PLACEHOLDER },
-    { key: 'advanced-regression', code: PLACEHOLDER, name: PLACEHOLDER },
-    { key: 'logistic-regression', code: PLACEHOLDER, name: PLACEHOLDER },
+  // The maker's own list (21 Dec 2026).
+  courseGroups: [
+    {
+      key: 'statistics',
+      title: 'Statistics',
+      courses: [
+        { code: 'STAT 330', name: 'Mathematical Statistics' },
+        { code: 'STAT 331', name: 'Applied Linear Models' },
+        { code: 'STAT 333', name: 'Stochastic Processes 1' },
+        { code: 'STAT 341', name: 'Computational Statistics and Data Analysis' },
+        { code: 'STAT 431', name: 'Generalized Linear Models and their Applications' },
+        { code: 'STAT 443', name: 'Forecasting' },
+        { code: 'STAT 444', name: 'Statistical Learning: Advanced Regression' },
+      ],
+    },
+    {
+      key: 'finance',
+      title: 'Finance and risk',
+      courses: [
+        { code: 'ACTSC 372', name: 'Investment Science and Corporate Finance' },
+        { code: 'CO 372', name: 'Portfolio Optimization Models' },
+        { code: 'MATBUS 470', name: 'Derivatives' },
+        { code: 'MATBUS 471', name: 'Fixed Income Securities' },
+      ],
+    },
+    {
+      key: 'accounting',
+      title: 'Accounting and tax',
+      courses: [
+        { code: 'COMM 321', name: 'Intermediate Accounting for Finance' },
+        { code: 'COMM 421', name: 'Financial Statement Analysis' },
+        { code: 'COMM 433', name: 'Income Tax for Finance Students' },
+      ],
+    },
+    {
+      key: 'mathematics',
+      title: 'Mathematics',
+      courses: [
+        { code: 'AMATH 350', name: 'Differential Equations for Business and Economics' },
+        { code: 'MATH 237', name: 'Calculus 3 for Honours Mathematics' },
+      ],
+    },
   ],
   coursework: [
-    {
-      key: 'regression',
-      title: 'Regression, GLMs and time series',
-      detail: 'The tools behind every pricing and reserving model I have worked on.',
-    },
-    {
-      key: 'probability',
-      title: 'Advanced probability and Monte Carlo simulation',
-      detail: 'Where most of the ideas in Stats Playground come from.',
-    },
-    {
-      key: 'risk',
-      title: 'Portfolio risk analytics, derivatives and financial modelling',
-      detail: 'The risk side that p-insight is built on.',
-    },
     {
       key: 'cfa',
       title: 'CFA Program',

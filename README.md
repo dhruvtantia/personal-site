@@ -18,10 +18,14 @@ Node 26 (`.nvmrc`), then `npm install`.
 ## Content
 Everything shown is in `content/`. `[PLACEHOLDER]` marks what is not supplied yet:
 - `content/about.ts` `spotify`: the Spotify profile URL. The "Listening" card appears once it is set.
-- `content/about.ts` `courses`: specific courses (STAT 442, STAT 443, advanced regression, logistic regression).
-  Each slot appears under Courses once both its `code` and its `name` are filled in.
 - `content/about.ts` `reading`: three empty slots after the shareholder letters. A row appears once its `title` is filled in.
 - `content/papers.ts`: papers. The Papers section and its link in the section nav appear once the list has an entry.
+
+Courses are in `content/about.ts` `courseGroups`, by area.
+
+## Independence from Stats Playground
+The two sites share no code. Stats Playground redirects its old `/about`, `/projects` and `/resume.pdf` to `/`,
+`/#projects` and `/resume.pdf` here; `app/incoming-links.test.tsx` fails if either of the last two goes missing.
 
 ## Links
 `lib/links.ts` decides how every link opens: the resume downloads (as `Dhruv-Tantia-resume.pdf`), links to other

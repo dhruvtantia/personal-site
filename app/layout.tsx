@@ -21,6 +21,7 @@ const plexSans = IBM_Plex_Sans({
 export const metadata: Metadata = {
   title: { default: about.name, template: `%s · ${about.name}` },
   description: `${about.name}: projects, reading, courses, resume and links.`,
+  openGraph: { type: 'website', title: about.name, description: about.lede },
 }
 
 export const viewport: Viewport = { themeColor: palette.page, colorScheme: 'light' }

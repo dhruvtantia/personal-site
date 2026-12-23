@@ -31,20 +31,33 @@ describe('placeholder marker', () => {
     expect(containsPlaceholder({ a: ['done'] })).toBe(false)
   })
 
-  it('is left only in about.spotify, the course slots and the reading slots (each hidden while it is)', () => {
-    const filledCourses = about.courses.map((c) => ({ ...c, code: 'X', name: 'Y' }))
-    expect(containsPlaceholder({ ...about, spotify: '', courses: filledCourses, reading: about.reading.filter((r) => r.title !== PLACEHOLDER) })).toBe(false)
+  it('is left only in about.spotify and the reading slots (each hidden while it is)', () => {
+    expect(containsPlaceholder({ ...about, spotify: '', reading: about.reading.filter((r) => r.title !== PLACEHOLDER) })).toBe(false)
     expect(containsPlaceholder(projects)).toBe(false)
     expect(containsPlaceholder(papers)).toBe(false)
   })
 })
 
 describe('about', () => {
-  it('has a degree, at least one course area, and course slots with unique kebab-case keys', () => {
+  it('has a degree and the CFA Program', () => {
     expect(about.education.title.trim().length).toBeGreaterThan(0)
-    expect(about.coursework.length).toBeGreaterThan(0)
-    for (const c of about.courses) expect(c.key).toMatch(KEBAB)
-    expect(new Set(about.courses.map((c) => c.key)).size).toBe(about.courses.length)
+    expect(about.coursework.map((r) => r.key)).toEqual(['cfa'])
+  })
+
+  it('has the 16 courses in four areas, each code once, sorted by code within its area', () => {
+    expect(about.courseGroups.map((g) => [g.title, g.courses.length])).toEqual([
+      ['Statistics', 7],
+      ['Finance and risk', 4],
+      ['Accounting and tax', 3],
+      ['Mathematics', 2],
+    ])
+    for (const g of about.courseGroups) {
+      expect(g.key).toMatch(KEBAB)
+      expect(g.courses.map((c) => c.code)).toEqual(g.courses.map((c) => c.code).toSorted())
+    }
+    const codes = about.courseGroups.flatMap((g) => g.courses.map((c) => c.code))
+    for (const code of codes) expect(code).toMatch(/^[A-Z]{2,6} \d{3}$/)
+    expect(new Set(codes).size).toBe(16)
   })
 
   it('has no empty text', () => {

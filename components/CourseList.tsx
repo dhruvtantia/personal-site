@@ -1,34 +1,27 @@
 import { RuledList, type RuledListRow } from '@/components/RuledList'
-import type { Course } from '@/content/about'
-import { containsPlaceholder } from '@/content/placeholder'
+import type { CourseGroup } from '@/content/about'
 
-/** Courses whose code and name are both filled in; slots still holding the placeholder are not shown. */
-export function visibleCourses(courses: readonly Course[]): Course[] {
-  return courses.filter((c) => !containsPlaceholder(c))
-}
-
-/** The degree, then specific courses (code beside the name), then the broader course areas. Sits inside a card. */
-export function CourseList({ education, courses, coursework }: { education: RuledListRow; courses: readonly Course[]; coursework: readonly RuledListRow[] }) {
-  const shown = visibleCourses(courses)
+/** The degree, then the courses by area (code beside the name), then study outside the degree. Sits inside a card. */
+export function CourseList({ education, groups, coursework }: { education: RuledListRow; groups: readonly CourseGroup[]; coursework: readonly RuledListRow[] }) {
   return (
     <div className="divide-y divide-line">
       <div className="py-4">
         <p className="text-ui font-medium text-ink">{education.title}</p>
         {education.detail && <p className="mt-1 text-small text-muted">{education.detail}</p>}
       </div>
-      {shown.length > 0 && (
-        <ul data-testid="courses" className="divide-y divide-line">
-          {shown.map((c) => (
-            <li key={c.key} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 py-4">
-              <span className="text-ui text-muted">{c.code}</span>
-              <span>
-                <span className="block text-ui font-medium text-ink">{c.name}</span>
-                {c.detail && <span className="mt-1 block text-small text-muted">{c.detail}</span>}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
+      {groups.map((g) => (
+        <div key={g.key} data-testid="course-group" className="py-5">
+          <h3 className="text-ui font-medium text-ink">{g.title}</h3>
+          <ul className="mt-2 grid gap-y-1.5">
+            {g.courses.map((c) => (
+              <li key={c.code} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 text-ui">
+                <span className="text-muted">{c.code}</span>
+                <span className="text-ink">{c.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
       <RuledList rows={coursework} />
     </div>
   )

@@ -1,28 +1,22 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { CourseList, visibleCourses } from '@/components/CourseList'
-import type { Course } from '@/content/about'
-import { PLACEHOLDER } from '@/content/placeholder'
+import { CourseList } from '@/components/CourseList'
+import { about } from '@/content/about'
 
-const education = { key: 'degree', title: 'Degree', detail: 'University' }
-const slot: Course = { key: 'stat-442', code: PLACEHOLDER, name: PLACEHOLDER }
-const half: Course = { key: 'stat-443', code: 'STAT 443', name: PLACEHOLDER }
-const filled: Course = { key: 'stat-331', code: 'STAT 331', name: 'Applied Linear Models', detail: 'Regression.' }
+const html = renderToStaticMarkup(<CourseList education={about.education} groups={about.courseGroups} coursework={about.coursework} />)
 
 describe('CourseList', () => {
-  it('hides a course until both its code and its name are filled', () => {
-    expect(visibleCourses([slot, half, filled])).toEqual([filled])
+  it('shows every course once, with its code and name', () => {
+    const courses = about.courseGroups.flatMap((g) => g.courses)
+    for (const c of courses) {
+      expect(html.split(`>${c.code}<`)).toHaveLength(2)
+      expect(html).toContain(`>${c.name}<`)
+    }
   })
 
-  it('renders no course list and no placeholder while every slot is empty', () => {
-    const html = renderToStaticMarkup(<CourseList education={education} courses={[slot, half]} coursework={[]} />)
-    expect(html).not.toContain('data-testid="courses"')
-    expect(html).not.toContain(PLACEHOLDER)
-  })
-
-  it('renders a filled course with its code, name and detail', () => {
-    const html = renderToStaticMarkup(<CourseList education={education} courses={[slot, filled]} coursework={[]} />)
-    expect(html.match(/<li /g)).toHaveLength(1)
-    for (const s of ['STAT 331', 'Applied Linear Models', 'Regression.']) expect(html).toContain(s)
+  it('shows the degree first, then the areas in order, then the CFA Program', () => {
+    const order = [about.education.title, ...about.courseGroups.map((g) => `>${g.title}<`), 'CFA Program'].map((t) => html.indexOf(t))
+    expect(order.every((at) => at >= 0)).toBe(true)
+    expect([...order].sort((a, b) => a - b)).toEqual(order)
   })
 })
