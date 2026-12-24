@@ -28,6 +28,13 @@ Courses are in `content/about.ts` `courseGroups`, by area.
 The two sites share no code. Stats Playground redirects its old `/about`, `/projects` and `/resume.pdf` to `/`,
 `/#projects` and `/resume.pdf` here; `app/incoming-links.test.tsx` fails if either of the last two goes missing.
 
+## Search engines
+`lib/site.ts` holds the live address (`SITE_URL`) and the Google Search Console code (`GOOGLE_VERIFICATION`; no tag is
+written while it is `[PLACEHOLDER]`, and it stays after Google has checked it). They feed `app/robots.ts`,
+`app/sitemap.ts` and the canonical link in `app/page.tsx`. `lib/person.ts` describes the maker in the form search engines
+read, from `content/about.ts`. `next.config.ts` keeps `/resume.pdf` out of search results, because it shows a phone number.
+`app/search.test.tsx` checks all of it.
+
 ## Links
 `lib/links.ts` decides how every link opens: the resume downloads (as `Dhruv-Tantia-resume.pdf`), links to other
 sites and the email link open in a new tab, section links stay on the page.

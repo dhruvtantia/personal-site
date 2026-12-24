@@ -1,4 +1,4 @@
-import type { Viewport } from 'next'
+import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { Anchor } from '@/components/Anchor'
 import { CourseList } from '@/components/CourseList'
@@ -10,8 +10,16 @@ import { Sky } from '@/components/Sky'
 import { SpotifyCard } from '@/components/SpotifyCard'
 import { about } from '@/content/about'
 import { papers } from '@/content/papers'
-import { containsPlaceholder } from '@/content/placeholder'
+import { containsPlaceholder, PLACEHOLDER } from '@/content/placeholder'
 import { projects } from '@/content/projects'
+import { profilePageJson } from '@/lib/person'
+import { GOOGLE_VERIFICATION, SITE_URL } from '@/lib/site'
+
+/** Here and not in the layout, so the 404 page does not claim to be this page. */
+export const metadata: Metadata = {
+  alternates: { canonical: `${SITE_URL}/` },
+  ...(GOOGLE_VERIFICATION !== PLACEHOLDER && { verification: { google: GOOGLE_VERIFICATION } }),
+}
 
 /** The browser bar matches the top of the sunset. */
 export const viewport: Viewport = { themeColor: '#A82A80' }
@@ -33,6 +41,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: profilePageJson() }} />
       <Sky />
       <SectionNav variant="bar" className="sticky top-0 z-10 border-b border-line bg-card lg:hidden" />
       <SectionNav variant="rail" className="fixed top-1/2 right-[calc(50%+24rem)] hidden -translate-y-1/2 lg:block" />
