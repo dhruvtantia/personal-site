@@ -8,4 +8,4 @@ export const SITE_URL = 'https://personal-site-omega-six-40.vercel.app'
  * The code Google Search Console gives for its "HTML tag" check: only what is inside content="...". While it is the
  * placeholder, no tag is written. It must stay after the check has passed: Google looks for it again from time to time.
  */
-export const GOOGLE_VERIFICATION: string = '[PLACEHOLDER]'
+export const GOOGLE_VERIFICATION: string = 'rdWbvjryg7AxyQHDCGvYGHGevPqxFbM2k7EPYLiHKLg'
