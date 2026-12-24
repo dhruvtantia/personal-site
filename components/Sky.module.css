@@ -1,0 +1,103 @@
+/*
+ * The home page's backdrop: a sunset, and a night sky that spreads over it from the top-left corner behind a round,
+ * glowing edge (Stats Playground step N2). Decoration only: no text ever sits on it. Its colours live here, not in
+ * the palette. Components/Sky.tsx moves it; without JavaScript or with reduced motion it is the still sunset.
+ */
+.sky {
+  position: fixed;
+  inset: 0 0 auto 0;
+  /* The tallest the window gets, so a phone's address bar sliding away does not resize the sky. */
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(162deg, #a82a80 0%, #dd3f70 22%, #f5634a 45%, #fb8b3c 64%, #fdb04a 82%, #ffd56b 100%);
+}
+
+/* Long, soft bands of lit cloud. */
+.clouds {
+  position: absolute;
+  inset: -5%;
+  background:
+    radial-gradient(60% 5% at 22% 58%, rgb(255 214 150 / 0.5), transparent),
+    radial-gradient(46% 3.5% at 74% 47%, rgb(255 196 150 / 0.55), transparent),
+    radial-gradient(52% 4% at 60% 30%, rgb(255 150 150 / 0.45), transparent),
+    radial-gradient(40% 3% at 20% 36%, rgb(255 160 170 / 0.4), transparent),
+    radial-gradient(70% 6% at 50% 84%, rgb(255 240 190 / 0.5), transparent);
+}
+
+/* The sun, low on the right: the last thing the night reaches. */
+.sun {
+  position: absolute;
+  left: 86%;
+  top: 76%;
+  width: 120vmax;
+  height: 120vmax;
+  margin: -60vmax 0 0 -60vmax;
+  background: radial-gradient(closest-side, #fffbe6 0 7.4%, rgb(255 236 170 / 0.85) 8.2%, rgb(255 208 110 / 0.5) 18%, rgb(255 160 80 / 0.22) 42%, transparent 100%);
+}
+
+/* Where cards fill the width, only the glow: a slice of the disc beside a card looks like a mistake. */
+@media (max-width: 63.99rem) {
+  .sun {
+    background: radial-gradient(closest-side, rgb(255 236 170 / 0.8) 0, rgb(255 208 110 / 0.5) 18%, rgb(255 160 80 / 0.22) 42%, transparent 100%);
+  }
+}
+
+.night {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0 at 0 0);
+  background:
+    radial-gradient(42% 52% at 16% 78%, rgb(22 120 150 / 0.42), transparent),
+    radial-gradient(48% 58% at 84% 20%, rgb(126 58 190 / 0.5), transparent),
+    radial-gradient(34% 40% at 88% 78%, rgb(190 50 130 / 0.36), transparent),
+    radial-gradient(50% 46% at 12% 14%, rgb(62 66 180 / 0.45), transparent),
+    linear-gradient(162deg, #070b1f 0%, #0d1233 45%, #1a1140 100%);
+}
+
+/* The Milky Way's glow, along the band the small stars follow. */
+.haze {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(124deg, transparent 38%, rgb(150 130 230 / 0.16) 46%, rgb(236 190 220 / 0.2) 50%, rgb(120 150 235 / 0.16) 54%, transparent 62%);
+}
+
+/* Star canvases are larger than the window by the 40 px they can drift. */
+.stars {
+  position: absolute;
+  left: -40px;
+  top: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  will-change: transform;
+}
+
+/*
+ * The glowing edge, drawn around the night's radius (--r, set by Sky.tsx): dusk colours on the night's side, a thin
+ * bright line, then warm light over the sunset. --u scales its thickness to the window.
+ */
+.edge {
+  --r: 0px;
+  --u: clamp(0.55px, 0.08vmax, 1.4px);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 0 0,
+    transparent calc(var(--r) - 210 * var(--u)),
+    rgb(110 60 200 / 0.24) calc(var(--r) - 130 * var(--u)),
+    rgb(220 70 160 / 0.52) calc(var(--r) - 52 * var(--u)),
+    rgb(255 150 120 / 0.88) calc(var(--r) - 12 * var(--u)),
+    #fff3d6 calc(var(--r) - 2 * var(--u)),
+    #fff3d6 calc(var(--r) + 2 * var(--u)),
+    rgb(255 214 140 / 0.7) calc(var(--r) + 10 * var(--u)),
+    rgb(255 190 120 / 0.32) calc(var(--r) + 64 * var(--u)),
+    transparent calc(var(--r) + 210 * var(--u))
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night, .edge { display: none; }
+}

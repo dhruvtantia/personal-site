@@ -2,8 +2,9 @@
 
 Dhruv Tantia's personal site: About, Projects, Reading, Courses, resume and links. One static page.
 Made in phase M of Stats Playground (its `PROJECT.md`, D109 to D113, and `docs/steps/M1.md`, `M2b.md` and `M2d.md` there).
-White cards on a light gray page, navy text; the colours are in `app/globals.css` and `lib/palette.ts`, and `lib/palette.test.ts`
-checks that they agree and that every text colour passes WCAG AA contrast.
+White cards over a sky that turns from sunset to night as you scroll (`components/Sky.tsx`, `lib/sky.ts`; D114). The
+palette is in `app/globals.css` and `lib/palette.ts`, and `lib/palette.test.ts` checks that they agree and that every text
+colour passes WCAG AA contrast. Text sits on cards only, never on the sky.
 
 ## Setup
 Node 26 (`.nvmrc`), then `npm install`.

@@ -29,7 +29,7 @@ export const viewport: Viewport = { themeColor: palette.page, colorScheme: 'ligh
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={`${newsreader.variable} ${plexSans.variable}`}>
-      <body className="min-h-dvh bg-page text-ink font-sans antialiased">
+      <body className="min-h-dvh text-ink font-sans antialiased">
         <a
           href="#main"
           className="sr-only rounded-control bg-ink px-4 py-3 text-ui font-medium text-card focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-20"

@@ -71,7 +71,7 @@ export function SectionNav({ variant, className }: { variant: 'rail' | 'bar'; cl
     <nav aria-label="Sections" className={className}>
       <ul
         ref={listRef}
-        className={rail ? 'w-28 rounded-card border border-line bg-card py-2 shadow-card' : 'mx-auto flex max-w-[45rem] overflow-x-auto px-2 [scrollbar-width:none] sm:px-6'}
+        className={rail ? 'w-28 rounded-card bg-card py-2 shadow-card' : 'mx-auto flex max-w-[45rem] overflow-x-auto px-2 [scrollbar-width:none] sm:px-6'}
       >
         {sections.map((s, i) => (
           <li key={s.id} className={rail ? '' : 'flex-1 shrink-0'}>

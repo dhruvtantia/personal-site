@@ -13,7 +13,7 @@ export function ProfileCard() {
   const resume = about.links.find((l) => l.key === 'resume')
   const others = about.links.filter((l) => l.key !== 'resume')
   return (
-    <header className="flex flex-col gap-6 rounded-card border border-line bg-card p-6 shadow-card sm:flex-row sm:items-center sm:gap-8 sm:p-8">
+    <header className="flex flex-col gap-6 rounded-card bg-card p-6 shadow-card sm:flex-row sm:items-center sm:gap-8 sm:p-8">
       <Image
         src={about.portrait.src}
         alt={about.portrait.alt}
