@@ -25,6 +25,12 @@ export function radiusFor(share: number, w: number, h: number): number {
   return (low + high) / 2
 }
 
+/** How much of the moon shows (0 to 1): it comes in between 65% and 75% of the scroll, half there at 70%. */
+export function moonShare(share: number): number {
+  const t = Math.min(1, Math.max(0, (share - 0.65) / 0.1))
+  return t * t * (3 - 2 * t)
+}
+
 /** Repeatable random numbers in [0, 1) (mulberry32), so the stars are the same on every visit. */
 export function seeded(seed: number): () => number {
   let a = seed
